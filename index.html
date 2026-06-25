@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#8b5cf6">
+
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+...
+</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SafeSpace With Adii - A premium futuristic mental wellness companion. Sync your breathing, log your atmospheric moods, listen to soothing sounds, and talk to Adii, your caring GenZ Hinglish AI friend.">
+  <title>SafeSpace With Adii | You Don't Have to Carry Everything Alone</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
+</script>
+<body>
+
+  <!-- Background Space Cosmic Glow Orbs -->
+  <div class="space-glow glow-primary"></div>
+  <div class="space-glow glow-secondary"></div>
+  <div class="space-glow glow-cyan"></div>
+
+  <!-- 1. Premium Welcome Modal & Profile Setup (Loads if no profile found) -->
+  <div class="modal-overlay" id="profile-setup-modal">
+    <div class="welcome-card glass-panel text-center">
+      <div class="welcome-badge">
+        <span class="pulse-indicator"></span>
+        Sanctuary Initialization
+      </div>
+      <h2 class="welcome-heading">Hey <span class="emoji-bounce">🌙</span></h2>
+      <p class="welcome-desc">
+        Main <strong>Adii</strong> hoon...<br>
+        Tumhare liye ek safe emotional space.
+      </p>
+
+      <form id="setup-form" class="setup-form">
+        <div class="form-group">
+          <label for="user-name">Tera naam kya hai yaara?</label>
+          <input type="text" id="user-name" placeholder="E.g. Aarav, Tanya..." required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label>Avatar select karo:</label>
+          <div class="avatar-selectors">
+            <label class="avatar-option">
+              <input type="radio" name="user-avatar" value="👨‍💻" checked>
+              <span class="avatar-preview" title="Boy Avatar 1">👨‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="user-avatar" value="👦">
+              <span class="avatar-preview" title="Boy Avatar 2">👦</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="user-avatar" value="👩‍💻">
+              <span class="avatar-preview" title="Girl Avatar 1">👩‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="user-avatar" value="👧">
+              <span class="avatar-preview" title="Girl Avatar 2">👧</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="user-avatar" value="🪐">
+              <span class="avatar-preview" title="Neutral Avatar">🪐</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Gender select karo:</label>
+          <div class="gender-chips">
+            <label class="gender-chip">
+              <input type="radio" name="user-gender" value="Male" checked>
+              <span>Male ⚡</span>
+            </label>
+            <label class="gender-chip">
+              <input type="radio" name="user-gender" value="Female">
+              <span>Female 🌸</span>
+            </label>
+            <label class="gender-chip">
+              <input type="radio" name="user-gender" value="Non-Binary">
+              <span>Non-Binary 🪐</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="user-age">Age group kya hai?</label>
+          <select id="user-age" required>
+            <option value="Teenager">Teenager (Under 18)</option>
+            <option value="Young Adult" selected>Young Adult (18 - 25)</option>
+            <option value="Adult">Adult (26 - 45)</option>
+            <option value="Older">Older (46+)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-glow btn-block">
+          Enter Sanctuary <i data-lucide="sparkles"></i>
+        </button>
+<button id="installBtn" class="btn btn-primary" style="display:none;">
+    📲 Install App
+</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal Panel (Toggleable) -->
+  <div class="modal-overlay hidden" id="settings-modal">
+    <div class="welcome-card glass-panel">
+      <div class="welcome-badge">Settings</div>
+      <h3 class="side-title modal-sub-title"><i data-lucide="settings" class="text-purple"></i> Configure Sanctuary</h3>
+      
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="settings-theme">Select Theme:</label>
+          <select id="settings-theme">
+            <option value="default">Dark Purple (Cosmic)</option>
+            <option value="red">Red Theme</option>
+            <option value="white">White Theme</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Select Avatar:</label>
+          <div class="avatar-selectors">
+            <label class="avatar-option">
+              <input type="radio" name="settings-avatar" value="👨‍💻">
+              <span class="avatar-preview">👨‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="settings-avatar" value="👦">
+              <span class="avatar-preview">👦</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="settings-avatar" value="👩‍💻">
+              <span class="avatar-preview">👩‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="settings-avatar" value="👧">
+              <span class="avatar-preview">👧</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="settings-avatar" value="🪐">
+              <span class="avatar-preview">🪐</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="settings-gnews-key">GNews API Key (Optional):</label>
+          <input type="text" id="settings-gnews-key" placeholder="Enter GNews API Key for live news..." autocomplete="off">
+        </div>
+
+        <hr class="section-divider">
+        <h4 class="modal-section-title"><i data-lucide="user-plus" class="text-cyan"></i> Switch User</h4>
+        <div class="form-group">
+          <label for="switch-user-name">New User Name:</label>
+          <input type="text" id="switch-user-name" placeholder="E.g. Aarav, Tanya..." autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Select New Avatar:</label>
+          <div class="avatar-selectors">
+            <label class="avatar-option">
+              <input type="radio" name="switch-avatar" value="👨‍💻" checked>
+              <span class="avatar-preview">👨‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="switch-avatar" value="👩‍💻">
+              <span class="avatar-preview">👩‍💻</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="switch-avatar" value="👦">
+              <span class="avatar-preview">👦</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="switch-avatar" value="👧">
+              <span class="avatar-preview">👧</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="switch-avatar" value="🪐">
+              <span class="avatar-preview">🪐</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <button type="button" class="btn btn-secondary btn-block btn-sm btn-switch" id="btn-switch-user">
+            ➕ Switch User
+          </button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-block">Save Settings</button>
+          <button type="button" class="btn btn-secondary" id="settings-close-btn">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <div class="sanctuary-wrapper">
+
+    <!-- Premium Header -->
+    <header class="app-header glass-panel">
+      <div class="header-logo">
+        <span class="logo-glow">Safe</span>Space <span class="logo-sub">With Adii</span>
+      </div>
+      <div class="header-actions">
+        <div class="header-profile" id="user-profile-badge">
+          <!-- Loaded dynamically from localStorage -->
+        </div>
+        <button class="btn-clear" id="settings-toggle-btn" title="Sanctuary Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sanctuary Grid Layout -->
+    <div class="sanctuary-grid">
+
+      <!-- LEFT COLUMN: Profile info, Mood Tracker, Calm Zone -->
+      <aside class="grid-column left-sidebar">
+
+        <!-- User Profile Card -->
+        <section class="glass-panel side-section" id="user-profile-card">
+          <div class="profile-card-header">
+            <div id="profile-card-avatar" class="profile-avatar-circle">👨‍💻</div>
+            <div class="profile-card-info">
+              <h3 id="profile-card-name">User Name</h3>
+              <span id="profile-card-age">Young Adult</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Mood Logger -->
+        <section class="glass-panel side-section" id="mood-logger-panel">
+          <h3 class="side-title"><i data-lucide="heart" class="text-pink"></i> Atmosphere Logger</h3>
+          <p class="side-desc">Aaj tumhara dil kaisa feel kar raha hai, yaara?</p>
+          <div class="mood-selectors">
+            <button class="mood-btn" data-mood="Happy" title="Happy">
+              <span class="emoji">✨</span>
+              <span>Happy</span>
+            </button>
+            <button class="mood-btn" data-mood="Sad" title="Sad">
+              <span class="emoji">🌧️</span>
+              <span>Sad</span>
+            </button>
+            <button class="mood-btn" data-mood="Lonely" title="Lonely">
+              <span class="emoji">🌙</span>
+              <span>Lonely</span>
+            </button>
+            <button class="mood-btn" data-mood="Anxious" title="Anxious">
+              <span class="emoji">⚡</span>
+              <span>Anxious</span>
+            </button>
+            <button class="mood-btn" data-mood="Calm" title="Calm">
+              <span class="emoji">🍃</span>
+              <span>Calm</span>
+            </button>
+          </div>
+          <div class="mood-history" id="mood-history-display">
+            <!-- Displays previous logged moods -->
+          </div>
+        </section>
+
+        <!-- Calm Zone Mindfulness Cabin -->
+        <section class="glass-panel side-section" id="calm-zone-panel">
+          <h3 class="side-title"><i data-lucide="wind" class="text-cyan"></i> Calm Zone</h3>
+          <p class="side-desc">Apne nervous system ko relax karo yaara.</p>
+
+          <!-- Rhythmic Breathing Visualizer -->
+          <div class="breathing-cabinet">
+            <div class="breathing-ring-outer"></div>
+            <div class="breathing-ring-glow" id="breath-bubble"></div>
+            <div class="breathing-text-container">
+              <span id="breath-state">Calm</span>
+              <span id="breath-timer">Ready</span>
+            </div>
+          </div>
+          <div class="breath-controls">
+            <button class="btn btn-secondary btn-sm" id="toggle-breathing-btn">
+              <i data-lucide="play" class="btn-icon"></i> Start Breathing
+            </button>
+          </div>
+
+          <hr class="section-divider">
+
+          <!-- Music Selection Panel -->
+          <div class="soundscape-controller" id="music-panel">
+            <h4>🎵 Sanctuary Soundscape</h4>
+            
+            <div class="form-group music-select-group">
+              <label for="music-selector">Music Options:</label>
+              <select id="music-selector">
+                <option value="none">No Music (Silent)</option>
+                <option value="rain">Rain Sounds</option>
+                <option value="lofi">Cosmic Lo-Fi</option>
+                <option value="meditation">Meditation Music</option>
+                <option value="forest">Nature Forest</option>
+                <option value="ocean">Ocean Waves</option>
+                <option value="piano">Piano Relaxation</option>
+                <option value="custom">Device Music [Custom]</option>
+              </select>
+            </div>
+
+            <!-- Device Music Loader -->
+            <div class="custom-music-uploader">
+              <button type="button" class="btn btn-secondary btn-block btn-sm btn-custom-music" id="custom-music-trigger">
+                <i data-lucide="folder-open" class="btn-icon text-cyan"></i> Select Music From Device
+              </button>
+              <input type="file" id="custom-music-input" accept=".mp3,.wav,.ogg,audio/mp3,audio/wav,audio/ogg,audio/mpeg" style="display: none;">
+            </div>
+            
+            <!-- Now Playing Display -->
+            <div id="now-playing-container" class="now-playing-container">
+              <div class="now-playing-label">🎵 Now Playing:</div>
+              <div id="current-track-display">None (Silent)</div>
+            </div>
+
+            <!-- Controls -->
+            <div class="music-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="music-play-btn">
+                <i data-lucide="play" class="btn-icon"></i> Play
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="music-pause-btn">
+                <i data-lucide="pause" class="btn-icon"></i> Pause
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="music-stop-btn">
+                <i data-lucide="square" class="btn-icon"></i> Stop
+              </button>
+            </div>
+
+            <!-- Volume Slider -->
+            <div class="volume-container">
+              <i data-lucide="volume-2"></i>
+              <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- MIDDLE COLUMN (Main Chat Terminal Console) -->
+      <main class="grid-column main-chat-terminal">
+        <div class="chat-container glass-panel">
+
+          <!-- Chat Header console -->
+          <div class="chat-header">
+            <div class="bot-info-row">
+              <div class="bot-avatar-ring">A</div>
+              <div class="bot-details">
+                <h3>Adii <span class="active-pulse"></span></h3>
+                <span class="bot-version">Empathy Companion v3.0</span>
+              </div>
+            </div>
+            <button class="btn-clear" id="chat-clear-btn" title="Reset Session Chat History">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Reset Chat</span>
+            </button>
+          </div>
+
+          <!-- Chat Output Screen Display -->
+          <div class="chat-messages" id="chat-output-screen">
+            <div class="message system-msg">
+              <i data-lucide="shield-alert"></i>
+              <span>Adii is an AI companion designed for emotional support. For immediate medical crises, please refer
+                to the Crisis Help section below.</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Typing Indicator -->
+          <div class="typing-indicator hidden" id="chat-typing-indicator">
+            <div class="bot-avatar-mini">A</div>
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="typing-text">Adii is thinking...</span>
+          </div>
+
+          <!-- Input form area controller -->
+          <form class="chat-input-area" id="chat-form-control">
+            <input type="text" id="chat-text-input" placeholder="Apne dil ki baat share karo yaara..."
+              aria-label="Message text" autocomplete="off" required>
+            <button type="submit" class="btn-send" id="chat-send-btn" title="Send Message" aria-label="Send Message">
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+
+        </div>
+      </main>
+
+      <!-- RIGHT COLUMN: Wholesome updates and crisis helpline -->
+      <aside class="grid-column right-sidebar">
+
+        <!-- Daily Motivation Card -->
+        <section class="glass-panel side-section" id="motivation-panel">
+          <h3 class="side-title"><i data-lucide="sparkles" class="text-amber"></i> Thought of the Day</h3>
+          <div class="motivation-container">
+            <p id="motivation-quote">"Small progress is still progress."</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-block btn-sm" id="new-quote-btn">
+            <i data-lucide="refresh-cw" class="btn-icon text-amber"></i> New Quote
+          </button>
+        </section>
+
+        <!-- Curated Wholesome Stories panel -->
+        <section class="glass-panel side-section" id="positivity-panel">
+          <h3 class="side-title"><i data-lucide="sparkles" class="text-teal"></i> Indian Positive News</h3>
+          <p class="side-desc">Real-time achievements and success stories from India ✨</p>
+          <div class="wholesome-stories-deck" id="wholesome-deck">
+            <!-- Loaded dynamically with micro animations -->
+          </div>
+        </section>
+
+        <!-- Crisis / Emergency helplines -->
+        <section class="glass-panel side-section border-red-glow" id="crisis-helpline-panel">
+          <h3 class="side-title text-red"><i data-lucide="alert-octagon"></i> Immediate Crisis Guidance</h3>
+          <p class="side-desc">Tu sach me precious hai, akela load mat utha bro.</p>
+          <div class="crisis-numbers">
+            <div class="crisis-card">
+              <span>United States Lifeline:</span>
+              <a href="tel:988" class="helpline-link">988 <i data-lucide="phone"></i></a>
+            </div>
+            <div class="crisis-card">
+              <span>India Kiran Helpline:</span>
+              <a href="tel:18005990019" class="helpline-link">1800-599-0019 <i data-lucide="phone"></i></a>
+            </div>
+            <div class="crisis-card">
+              <span>UK Samaritans line:</span>
+              <a href="tel:116123" class="helpline-link">116 123 <i data-lucide="phone"></i></a>
+            </div>
+            <div class="crisis-card">
+              <span>Crisis Text Line:</span>
+              <span class="crisis-text">Text HOME to 741741</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+
+    <!-- Sanctuary Footer Disclaimer -->
+    <footer class="sanctuary-footer text-center">
+      <p class="disclaimer-text">
+        <i data-lucide="heart-handshake" class="disclaimer-icon text-pink"></i>
+        <strong>Safety Disclaimer:</strong> SafeSpace With Adii provides emotional support and mindfulness exercises
+        only. It is NOT a clinical diagnosis platform, medical device, or doctor/therapist replacement. Please consult a
+        qualified mental health professional for medical care.
+      </p>
+      <p class="copyright">&copy; 2026 SafeSpace With Adii. All rights reserved. Your peace is sacred.</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
